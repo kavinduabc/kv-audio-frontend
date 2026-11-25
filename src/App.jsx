@@ -1,29 +1,40 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import Admin from './pages/admin/Admin'
-import Home from './pages/home/Home'
-import Testing from './components/Testing'
-// import Login from './pages/login/Login'
-import { Toaster } from 'react-hot-toast'
-import Footer from './components/Footer'
-// import SignUp from './pages/Signup/Signup'
-
+import React from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Admin from "./pages/admin/Admin";
+import Home from "./pages/home/Home";
+import { Toaster } from "react-hot-toast";
+import { AuthProvider } from "./context/AuthContext";
 
 function App() {
   return (
-    <BrowserRouter>
-
-    <Toaster position='top-right'/>
-      <Routes path="/*">
-        <Route path='/testing' element={<Testing/>} />
-        {/* <Route path='/login' element={<Login/>} />
-        //<Route path='/signup' element={<SignUp/>} /> */}
-        <Route path="/admin/*" element={<Admin />} />
-        <Route path='/*' element={<Home/>} />
-        
-      </Routes>
-      
-    </BrowserRouter>
-  )
+    <AuthProvider>
+      <BrowserRouter>
+        <Toaster
+          position="top-right"
+          toastOptions={{
+            style: {
+              background: "#0f172a",
+              color: "#f8fafc",
+              border: "1px solid #334155",
+              borderRadius: "14px",
+              fontSize: "13px",
+              boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.5)",
+            },
+            success: {
+              iconTheme: {
+                primary: "#f97316",
+                secondary: "#ffffff",
+              },
+            },
+          }}
+        />
+        <Routes>
+          <Route path="/admin/*" element={<Admin />} />
+          <Route path="/*" element={<Home />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
 }
 
-export default App
+export default App;
