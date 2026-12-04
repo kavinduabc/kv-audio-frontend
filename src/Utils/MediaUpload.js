@@ -3,10 +3,6 @@ import { createClient } from "@supabase/supabase-js"
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-if ((!supabaseUrl || !supabaseKey) && !import.meta.env.VITE_BACKEND_URL) {
-  console.warn("Supabase is not configured and no backend URL is available for image uploads.");
-}
-
 let supabase = null;
 try {
   if (supabaseUrl && supabaseKey) {
